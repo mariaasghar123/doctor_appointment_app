@@ -1,0 +1,30 @@
+<% if @appointments.present? %>
+  <div class="max-w-3xl mx-auto bg-white shadow-md rounded-lg p-6 mt-6">
+    <h2 class="text-2xl font-bold text-gray-800 mb-22 text-center "><span> <%=current_patient.name%> </span> Upcoming Appointments</h2>
+
+    <% @appointments.each do |appointment| %>
+      <div class="mb-4 border-b border-gray-400 pb-4">
+        <div class="grid grid-cols-2 mb-10 items-center flex">
+        <p class="text-lg text-gray-700 font-semibold">Doctor: 
+          <span class="text-blue-600 "><%= appointment.doctor.name %></span>
+        </p>
+        <p class="text-lg text-gray-700 font-semibold">Specialization: 
+          <span class="text-blue-600 font-medium"><%= appointment.doctor.specialization %></span>
+        </p> </div>
+        <% if appointment.appointment_date.present? %>
+        <p class="text-gray-600 mb-6">
+          Appointment Date: 
+          <span class="font-medium mb-6"><%= appointment.appointment_date.strftime("%d %B %Y, %I:%M %p") %></span>
+        </p>
+        <% else %>
+  <p class="text-red-500">Appointment date not set</p>
+<% end %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="max-w-xl mx-auto mt-10 text-center">
+    <p class="text-gray-600 text-lg">You have no appointments scheduled at the moment.</p>
+    <p class="text-sm text-gray-400">Please book an appointment to see it here.</p>
+  </div>
+<% end %>

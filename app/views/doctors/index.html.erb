@@ -1,0 +1,15 @@
+<div>
+  <%= image_tag "about_doctor.jpg", alt:"hospital_about", class:" mt-20 mb-20 rounded-lg shadow-md w-full object-cover h-80 md:h-[400px]"%>
+</div>
+<h1 class="text-xl font-bold mb-4 text-center">All Available Doctors</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <% @doctors.each do |doctor| %>
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="font-semibold text-blue-600 text-lg"><%= doctor.name %></h2>
+      <p><strong>Email:</strong> <%= doctor.email %></p>
+      <p><strong>Specialization:</strong> <%= doctor.specialization %></p>
+      <p><strong>Experience:</strong> <%= doctor.Year_of_experience %></p>
+    </div>
+  <% end %>
+</div>

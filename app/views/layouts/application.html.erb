@@ -1,0 +1,128 @@
+ <!DOCTYPE html>
+ <html>
+  <head>
+    <title><%= content_for(:title) || "Doctor Appointment App" %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <header class="bg-blue-400 text-white shadow">
+      <div class="max-w-10xl mx-auto px-4 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-semibold">🏥 Doctor Appointment App</h1>
+
+        <nav class="space-x-4">
+          <% if doctor_signed_in? %>
+          <div class="flex gap-10">
+            <div class="flex gap-2">
+          <%= link_to "Home", root_path, class: "items-center flex bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-700 hover:text-white"%>
+            <%= link_to "About Us", index_path, class:"items-center flex bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-700 hover:text-white"%>
+           <%= link_to "My Appointment", doctor_appointment_path, class: "items-center flex bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-700 hover:text-white" %>
+            <%= link_to "Dashboard", doctor_dashboard_path, class: "bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-700 hover:text-white"%>
+          </div>
+            <span class="text-sm text-center">👨‍⚕️ Welcome Dr. <%= current_doctor.name %></span>
+            <%= button_to "Logout", destroy_doctor_session_path, method: :delete, class: "bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-700 hover:text-white" %>
+
+          </div>
+            
+          <% elsif patient_signed_in? %>
+
+            <div class="flex gap-10">
+              <div class="flex gap-2">
+          <%= link_to "Home", root_path, class: "items-center flex bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-700 hover:text-white"%>
+            <%= link_to "About Us", index_path, class:"items-center flex bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-700 hover:text-white"%>
+
+           <%= link_to "My Appointment", appointments_path, class: "items-center flex bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-700 hover:text-white" %>
+           
+           <%= link_to "Book Appointment", new_appointment_path, class: " items-center flex bg-white text-blue-600 px-3 py-1 rounded hover:bg-gray-700 hover:text-white" %>
+            </div>
+            <div class="flex flex-col text-center">
+            <span class="text-sm">🧑‍🤝‍🧑 Patient <%= current_patient.name %></span>             
+            <%= button_to "Logout", destroy_patient_session_path, method: :delete, class: "bg-white text-blue-600 px-3 py-1 rounded rounded-full hover:bg-gray-700 hover:text-white" %>
+          </div>
+          </div>
+          <% else %>
+            <%= link_to "Login", login_selection_path, class: "bg-white text-blue-600 px-3 py-2 rounded rounded-full hover:bg-gray-700 hover:text-white" %>
+            <%= link_to "Signup", signup_selection_path, class: "bg-white text-blue-600 px-3 py-2 rounded rounded-full hover:bg-gray-700 hover:text-white" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <div class="max-w-4xl mx-auto mt-4 px-4">
+      <% if notice %>
+        <div class="mb-4 p-3 bg-green-100 text-green-800 border border-green-300 rounded">
+          <%= notice %>
+        </div>
+      <% end %>
+
+      <% if alert %>
+        <div class="mb-4 p-3 bg-red-100 text-red-800 border border-red-300 rounded">
+          <%= alert %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto w-full px-4 flex-grow">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-100 py-10 mt-10">
+  <div class="container mx-auto px-6 max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8">
+
+    <!-- Quick Links -->
+    <div>
+      <h1 class="font-bold text-lg text-white mb-4">Quick Links</h1>
+      <ul class="space-y-2 text-gray-300">
+        <li><a href="/" class="hover:text-white transition">Home</a></li>
+        <li> <%= link_to "About Us", index_path, class:"hover:text-white transition"%> </li> 
+        <li><a href="#contact" class="hover:text-white transition">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div>
+      <h1 class="font-bold text-lg text-white mb-4">Contact Us</h1>
+      <ul class="space-y-2 text-gray-300">
+        <li>000-789-890</li>
+        <li>0300-888-999</li>
+        <li><a href="mailto:info@example.com" class="hover:text-white transition">info@example.com</a></li>
+      </ul>
+    </div>
+
+    <!-- Address -->
+    <div>
+      <h1 class="font-bold text-lg text-white mb-4">Address</h1>
+      <p class="text-gray-300 leading-relaxed">
+        Sadiq Canal Road, <br>
+        Pull Dari Sangi, <br>
+        Rahim Yar Khan
+      </p>
+    </div>
+
+  </div>
+
+  <div class="text-center text-gray-400 mt-10 text-sm border-t border-gray-700 pt-4">
+    © <%= Time.now.year %> Doctor Appointment App. All rights reserved.
+  </div>
+</footer>
+
+  </body>
+ </html>
